@@ -1,0 +1,40 @@
+# Soaig plugin template, instructions for coding agents
+
+A template repository: people copy it to write a plugin for the [Soaig](https://github.com/soaig-org/soaig-core) gateway, in Lua. The example, `hello`, must stay short enough to read in a minute.
+
+## Structure
+
+| File | Role |
+| --- | --- |
+| `plugin/handler.lua` | The code, one function per phase |
+| `plugin/schema.json` | JSON Schema of the configuration, with its defaults |
+| `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
+| `soaig.yaml`, `compose.yaml` | A gateway that runs the plugin |
+| `test.sh` | Starts it and checks its answers |
+
+## Commands
+
+```bash
+./test.sh                 # needs Docker only
+luacheck plugin
+```
+
+## Rules of this repository
+
+- A plugin only uses the SDK, `require "soaig"`, documented in [its source](https://github.com/soaig-org/soaig-core/blob/main/dataplane/soaig/init.lua). It never calls the internal modules of the gateway.
+- Name, version, priority and phases are the same in `handler.lua` and `plugin.yaml`.
+- `prepare` does the costly work once. The other phases run for every request: they never block, and `header_filter`, `body_filter` and `log` cannot call the network.
+- Every option has a description in the schema, and a default whenever one makes sense.
+- Each behavior of the plugin has a check in `test.sh`.
+
+## Rules of every Soaig repository
+
+- **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `type: subject` or `type(scope): subject`, 72 characters at most. Types: feat, fix, docs, test, refactor, perf, build, ci, chore. One subject for each commit.
+- **Branches**: `main` only changes through a pull request whose checks pass. Never force push to it.
+- **Hooks**: run `lefthook install` once. Do not bypass them with `--no-verify`.
+- **Clean code**: small functions with one purpose, names that explain, no dead code. A comment says why, not what.
+- **Tests** come with the code, and a bug fix comes with a test that fails without it.
+- **Minimalism**: prefer less code, and add a dependency only when there is no reasonable way without it.
+- **Security**: never commit a secret, not even for tests. Certificates and development tokens are generated on the machine, and [gitleaks](https://github.com/gitleaks/gitleaks) checks every commit. GitHub Actions are pinned by commit SHA, with the smallest permissions.
+- **Documentation** is in simple English, changes with the code, and never announces what does not exist or a number that was not measured.
+- **License**: Apache 2.0. Do not add code under an incompatible one.
