@@ -1,0 +1,17 @@
+# Configuration used by test.sh.
+format: soaig/v1
+
+services:
+  - { name: echo, host: echo, port: 8080 }
+
+routes:
+  - { name: default, service: echo, paths: [/default] }
+  - { name: custom, service: echo, paths: [/custom] }
+
+plugins:
+  - name: hello
+    plugin: hello
+  - name: hello-custom
+    plugin: hello
+    route: custom
+    config: { name: Soaig, header_name: X-Greeting }

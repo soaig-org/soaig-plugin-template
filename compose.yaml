@@ -1,0 +1,22 @@
+# A gateway with the plugin, without control plane. The images are built from
+# the sources of soaig-core until the first release.
+name: soaig-plugin
+
+services:
+  gateway:
+    build:
+      context: ${SOAIG_CORE:-https://github.com/soaig-org/soaig-core.git#main}
+      dockerfile: docker/gateway.Dockerfile
+    environment:
+      SOAIG_CONFIG: /etc/soaig/soaig.yaml
+      SOAIG_PLUGINS: bundled,hello
+      SOAIG_WORKERS: "1"
+    volumes:
+      - ./soaig.yaml:/etc/soaig/soaig.yaml:ro
+      - ./plugin:/etc/soaig/plugins/hello:ro
+    ports: ["127.0.0.1:8000:8000"]
+
+  echo:
+    build:
+      context: ${SOAIG_CORE:-https://github.com/soaig-org/soaig-core.git#main}
+      dockerfile: docker/echo.Dockerfile

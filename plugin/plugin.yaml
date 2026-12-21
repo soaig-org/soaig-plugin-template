@@ -1,0 +1,12 @@
+name: hello
+version: 0.1.0
+summary: Adds a greeting to every response.
+category: traffic
+# Same value as in handler.lua. Plugins run from the highest to the lowest:
+# authentication is at 1000, rate limiting at 900.
+priority: 500
+phases: [access, header_filter]
+# Where it can be bound: global, service, route, consumer.
+scopes: [global, service, route, consumer]
+# Versions of Soaig that this plugin supports.
+soaig: ">=0.1.0 <1.0.0"
