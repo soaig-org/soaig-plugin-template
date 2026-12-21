@@ -2,7 +2,7 @@
 format: soaig/v1
 
 services:
-  - { name: echo, host: echo, port: 8080 }
+  - { name: echo, host: echo, port: 80 }
 
 routes:
   - { name: default, service: echo, paths: [/default] }

@@ -11,7 +11,7 @@ Start here to write a [Soaig](https://github.com/soaig-org/soaig-core) plugin in
 
 ## Try it
 
-Docker is the only requirement. The first run builds the gateway from its sources, which takes a few minutes.
+Docker is the only requirement.
 
 ```bash
 ./test.sh
@@ -28,6 +28,8 @@ Docker is the only requirement. The first run builds the gateway from its source
 | `plugin/handler.lua` | The code, one function per phase |
 | `plugin/schema.json` | JSON Schema of the configuration. The Admin API checks it and fills in the defaults |
 | `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
+
+The checks run in CI. To run them before each commit and push too, install [lefthook](https://github.com/evilmartians/lefthook), then `lefthook install`. It uses `gitleaks`, `luacheck` and `shellcheck` when they are on your machine.
 
 ## Phases
 

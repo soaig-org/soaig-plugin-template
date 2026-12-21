@@ -5,7 +5,7 @@ set -eu
 cd "$(dirname "$0")"
 
 trap 'docker compose down --timeout 1 > /dev/null 2>&1' EXIT
-docker compose up --build --detach --wait --quiet-pull || { docker compose logs gateway; exit 1; }
+docker compose up --detach --wait --quiet-pull || { docker compose logs gateway; exit 1; }
 
 failed=0
 expect() { # PATH HEADER VALUE
