@@ -7,6 +7,9 @@
 
 # soaig-plugin-template
 
+[![Product: Soaig](https://img.shields.io/badge/product-Soaig-1B1F3B)](https://soaig.org)
+[![CI](https://github.com/soaig-org/soaig-plugin-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/soaig-org/soaig-plugin-template/actions/workflows/ci.yml?query=branch%3Amain)
+
 Start here to write a [Soaig](https://github.com/soaig-org/soaig-core) plugin in Lua. The example adds a greeting to every response.
 
 ## Try it
