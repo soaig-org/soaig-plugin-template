@@ -1,12 +1,9 @@
-# A gateway with the plugin, without control plane. The images are built from
-# the sources of soaig-core until the first release.
+# A gateway with the plugin, without control plane.
 name: soaig-plugin
 
 services:
   gateway:
-    build:
-      context: ${SOAIG_CORE:-https://github.com/soaig-org/soaig-core.git#main}
-      dockerfile: docker/gateway.Dockerfile
+    image: ltoinel/soaig-gateway:0.1.0
     environment:
       SOAIG_CONFIG: /etc/soaig/soaig.yaml
       SOAIG_PLUGINS: bundled,hello
@@ -16,7 +13,6 @@ services:
       - ./plugin:/etc/soaig/plugins/hello:ro
     ports: ["127.0.0.1:8000:8000"]
 
+  # An API that answers with the request it received.
   echo:
-    build:
-      context: ${SOAIG_CORE:-https://github.com/soaig-org/soaig-core.git#main}
-      dockerfile: docker/echo.Dockerfile
+    image: traefik/whoami:v1.11.0@sha256:200689790a0a0ea48ca45992e0450bc26ccab5307375b41c84dfc4f2475937ab
