@@ -42,7 +42,7 @@ Docker is the only requirement. The first run builds the gateway from its source
 
 An error in `rewrite` or `access` blocks the request with a 500: a broken plugin never opens the door.
 
-The functions of `require "soaig"` are documented in [its source](https://github.com/soaig-org/soaig-core/blob/main/dataplane/soaig/init.lua). The [official plugins](https://github.com/soaig-org/soaig-core/tree/main/plugins) are good examples.
+The functions of `require "soaig"` are documented in [its source](https://github.com/soaig-org/soaig-core/blob/main/dataplane/soaig/init.lua). The [official plugins](https://github.com/soaig-org/soaig-core/tree/main/plugins) are good examples. If you are stuck, ask on [Discord](https://discord.gg/WNWESv4jex).
 
 ## Install it
 
