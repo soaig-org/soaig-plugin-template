@@ -56,6 +56,10 @@ Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name 
 
 A plugin runs inside the gateway, with access to all the traffic. Only install code that you have read.
 
+## Share it
+
+The [marketplace](https://github.com/soaig-org/soaig-marketplace) opens to the plugins of the community with Soaig 1.0. [Its guide](https://github.com/soaig-org/soaig-marketplace/blob/main/CONTRIBUTING.md) describes the steps and what the review refuses, so that you can prepare yours.
+
 ## License
 
 [Apache 2.0](LICENSE)
