@@ -24,13 +24,14 @@ Docker is the only requirement.
 
 1. Click **Use this template** to create your repository.
 2. Choose a name, for example `geo-block`, and replace `hello` by it in `plugin/`, `compose.yaml` and `soaig.yaml`.
+   Put your own name in `author`, in `plugin/plugin.yaml`.
 3. Write the plugin, then the checks of `test.sh`.
 
 | File | Role |
 | --- | --- |
 | `plugin/handler.lua` | The code, one function per phase |
 | `plugin/schema.json` | JSON Schema of the configuration. The Admin API checks it and fills in the defaults |
-| `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
+| `plugin/plugin.yaml` | Name, version, author, priority, phases and scopes |
 
 The checks run in CI. To run them before each commit and push too, install [lefthook](https://github.com/evilmartians/lefthook), then `lefthook install`. It uses `gitleaks`, `luacheck` and `shellcheck` when they are on your machine.
 
