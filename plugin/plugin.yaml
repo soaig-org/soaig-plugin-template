@@ -1,5 +1,7 @@
 name: hello
 version: 0.1.0
+# Shown in the admin portal, next to the version. Optional.
+author: Your name
 summary: Adds a greeting to every response.
 category: traffic
 # Same value as in handler.lua. Plugins run from the highest to the lowest:
