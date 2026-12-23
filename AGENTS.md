@@ -11,12 +11,14 @@ A template repository: people copy it to write a plugin for the [Soaig](https://
 | `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
 | `soaig.yaml`, `compose.yaml` | A gateway that runs the plugin |
 | `test.sh` | Starts it and checks its answers |
+| `tools/propose.sh` | Checks that a commit can go to the marketplace, and prints its entry. `propose_test.sh` tests it |
 
 ## Commands
 
 ```bash
 ./test.sh                 # needs Docker only
 luacheck plugin
+tools/propose_test.sh     # needs git only
 ```
 
 ## Rules of this repository
