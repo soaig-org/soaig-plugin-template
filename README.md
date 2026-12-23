@@ -22,10 +22,12 @@ Docker is the only requirement.
 
 ## Make it yours
 
-1. Click **Use this template** to create your repository.
+1. Click **Use this template** to create your repository. Keep it public if you want to share the plugin.
 2. Choose a name, for example `geo-block`, and replace `hello` by it in `plugin/`, `compose.yaml` and `soaig.yaml`.
-   Put your own name in `author`, in `plugin/plugin.yaml`.
-3. Write the plugin, then the checks of `test.sh`.
+3. In `plugin/plugin.yaml`, put your own name in `author`, then write the `summary` and choose the `category`.
+4. Write the plugin, then a check in `test.sh` for each of its behaviors.
+5. Rewrite this README for the people who will use the plugin: what it does, its options, and every server that it calls.
+6. Push, and wait until the CI is green.
 
 | File | Role |
 | --- | --- |
@@ -56,9 +58,22 @@ Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name 
 
 A plugin runs inside the gateway, with access to all the traffic. Only install code that you have read.
 
-## Share it
+## Propose it to the marketplace
 
-The [marketplace](https://github.com/soaig-org/soaig-marketplace) opens to the plugins of the community with Soaig 1.0. [Its guide](https://github.com/soaig-org/soaig-marketplace/blob/main/CONTRIBUTING.md) describes the steps and what the review refuses, so that you can prepare yours.
+**Not open yet**: the [marketplace](https://github.com/soaig-org/soaig-marketplace) opens to the plugins of the community with Soaig 1.0. You can prepare yours today.
+
+1. Commit and push, then run the check. It says what is missing, or prints the lines that describe your plugin:
+
+   ```bash
+   tools/propose.sh
+   ```
+
+2. Fork the marketplace, and add these lines at the end of its `plugins.yaml`.
+3. Open a pull request, for example `feat: add geo-block 0.1.0`. A maintainer reads the code, then the marketplace builds and signs the package. You have no package to send.
+
+For a new version, change it in `plugin/plugin.yaml` and in `plugin/handler.lua`, push, and run the check again. Then add the new `version` and its `commit` above the others.
+
+[The guide of the marketplace](https://github.com/soaig-org/soaig-marketplace/blob/main/CONTRIBUTING.md) has the details, with what the review refuses.
 
 ## License
 
