@@ -3,7 +3,7 @@ name: soaig-plugin
 
 services:
   gateway:
-    image: ltoinel/soaig-gateway:0.5.0
+    image: ltoinel/soaig-gateway:0.6.0
     environment:
       SOAIG_CONFIG: /etc/soaig/soaig.yaml
       SOAIG_PLUGINS: bundled,hello
