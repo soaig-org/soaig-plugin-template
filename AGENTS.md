@@ -11,12 +11,14 @@ A template repository: people copy it to write a plugin for the [Soaig](https://
 | `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
 | `soaig.yaml`, `compose.yaml` | A gateway that runs the plugin |
 | `test.sh` | Starts it and checks its answers |
+| `tools/propose.sh` | Checks that a commit can go to the marketplace, and prints its entry. `propose_test.sh` tests it |
 
 ## Commands
 
 ```bash
 ./test.sh                 # needs Docker only
 luacheck plugin
+tools/propose_test.sh     # needs git only
 ```
 
 ## Rules of this repository
@@ -31,6 +33,7 @@ luacheck plugin
 
 - **Commits** follow [Conventional Commits](https://www.conventionalcommits.org/): `type: subject` or `type(scope): subject`, 72 characters at most. Types: feat, fix, docs, test, refactor, perf, build, ci, chore. One subject for each commit.
 - **Branches**: `main` only changes through a pull request whose checks pass. Never force push to it.
+- **One issue for each branch**: open an issue in the repository first, or take an open one, then name the branch `type/issue-description`, with the types of the commits, in lowercase: `feat/123-short-description`. A name given by a tool, such as `claude/…`, is not one: create the right branch before the first push. The pull request says `Closes #123`. A change in several repositories has an issue and a branch in each.
 - **Hooks**: run `lefthook install` once. Do not bypass them with `--no-verify`.
 - **Clean code**: small functions with one purpose, names that explain, no dead code. A comment says why, not what.
 - **Tests** come with the code, and a bug fix comes with a test that fails without it.

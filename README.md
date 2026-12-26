@@ -7,7 +7,10 @@
 
 # soaig-plugin-template
 
-Start here to write a [Soaig](https://github.com/soaig-org/soaig-core) plugin in Lua. The example adds a greeting to every response.
+[![Product: Soaig](https://img.shields.io/badge/product-Soaig-1B1F3B)](https://soaig.org)
+[![CI](https://github.com/soaig-org/soaig-plugin-template/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/soaig-org/soaig-plugin-template/actions/workflows/ci.yml?query=branch%3Amain)
+
+Start here to write a plugin in Lua for [Soaig](https://github.com/soaig-org/soaig-core), the minimalist API Gateway + APP Gateway + AI Gateway + WAF. The example adds a greeting to every response.
 
 ## Try it
 
@@ -19,15 +22,18 @@ Docker is the only requirement.
 
 ## Make it yours
 
-1. Click **Use this template** to create your repository.
+1. Click **Use this template** to create your repository. Keep it public if you want to share the plugin.
 2. Choose a name, for example `geo-block`, and replace `hello` by it in `plugin/`, `compose.yaml` and `soaig.yaml`.
-3. Write the plugin, then the checks of `test.sh`.
+3. In `plugin/plugin.yaml`, put your own name in `author`, then write the `summary` and choose the `category`.
+4. Write the plugin, then a check in `test.sh` for each of its behaviors.
+5. Rewrite this README for the people who will use the plugin: what it does, its options, and every server that it calls.
+6. Push, and wait until the CI is green.
 
 | File | Role |
 | --- | --- |
 | `plugin/handler.lua` | The code, one function per phase |
 | `plugin/schema.json` | JSON Schema of the configuration. The Admin API checks it and fills in the defaults |
-| `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
+| `plugin/plugin.yaml` | Name, version, author, priority, phases and scopes |
 
 The checks run in CI. To run them before each commit and push too, install [lefthook](https://github.com/evilmartians/lefthook), then `lefthook install`. It uses `gitleaks`, `luacheck` and `shellcheck` when they are on your machine.
 
@@ -48,9 +54,26 @@ The functions of `require "soaig"` are documented in [its source](https://github
 
 ## Install it
 
-Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name to `SOAIG_PLUGINS`, for example `bundled,hello`. On the control plane, mount it the same way and set `SOAIG_PLUGINS_DIR=/etc/soaig/plugins`.
+Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name to `SOAIG_PLUGINS`, for example `bundled,installed,hello`: `installed` keeps the plugins of the marketplace. On the control plane, mount it the same way and set `SOAIG_PLUGINS_DIR=/etc/soaig/plugins`.
 
 A plugin runs inside the gateway, with access to all the traffic. Only install code that you have read.
+
+## Propose it to the marketplace
+
+**Not open yet**: the [marketplace](https://github.com/soaig-org/soaig-marketplace) opens to the plugins of the community with Soaig 1.0. You can prepare yours today.
+
+1. Commit and push, then run the check. It says what is missing, or prints the lines that describe your plugin:
+
+   ```bash
+   tools/propose.sh
+   ```
+
+2. Fork the marketplace, and add these lines at the end of its `plugins.yaml`.
+3. Open a pull request, for example `feat: add geo-block 0.1.0`. A maintainer reads the code, then the marketplace builds and signs the package. You have no package to send.
+
+For a new version, change it in `plugin/plugin.yaml` and in `plugin/handler.lua`, push, and run the check again. Then add the new `version` and its `commit` above the others.
+
+[The guide of the marketplace](https://github.com/soaig-org/soaig-marketplace/blob/main/CONTRIBUTING.md) has the details, with what the review refuses.
 
 ## License
 
