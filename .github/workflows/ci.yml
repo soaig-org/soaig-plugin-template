@@ -45,6 +45,8 @@ jobs:
         run: shellcheck test.sh tools/*.sh
       - name: Proposal to the marketplace
         run: tools/propose_test.sh
+      - name: Archive for the portal
+        run: tools/pack_test.sh
 
   test:
     runs-on: ubuntu-24.04
