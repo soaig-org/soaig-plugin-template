@@ -12,6 +12,8 @@ A template repository: people copy it to write a plugin for the [Soaig](https://
 | `soaig.yaml`, `compose.yaml` | A gateway that runs the plugin |
 | `test.sh` | Starts it and checks its answers |
 | `tools/propose.sh` | Checks that a commit can go to the marketplace, and prints its entry. `propose_test.sh` tests it |
+| `tools/pack.sh` | Makes the archive to send from the portal, without a key. `pack_test.sh` tests it |
+| `tools/plugin-fields.sh` | What these two read in the plugin |
 
 ## Commands
 
@@ -19,6 +21,7 @@ A template repository: people copy it to write a plugin for the [Soaig](https://
 ./test.sh                 # needs Docker only
 luacheck plugin
 tools/propose_test.sh     # needs git only
+tools/pack_test.sh
 ```
 
 ## Rules of this repository
