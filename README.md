@@ -54,7 +54,7 @@ The functions of `require "soaig"` are documented in [its source](https://github
 
 ## Install it
 
-Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name to `SOAIG_PLUGINS`, for example `bundled,hello`. On the control plane, mount it the same way and set `SOAIG_PLUGINS_DIR=/etc/soaig/plugins`.
+Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name to `SOAIG_PLUGINS`, for example `bundled,installed,hello`: `installed` keeps the plugins of the marketplace. On the control plane, mount it the same way and set `SOAIG_PLUGINS_DIR=/etc/soaig/plugins`.
 
 A plugin runs inside the gateway, with access to all the traffic. Only install code that you have read.
 
