@@ -54,6 +54,20 @@ The functions of `require "soaig"` are documented in [its source](https://github
 
 ## Install it
 
+### From the portal
+
+Make the archive of the plugin. This needs no key, no account and no other tool:
+
+```bash
+tools/pack.sh    # writes hello-0.1.0.tar.gz
+```
+
+In the portal, an administrator opens the page **Marketplace**, clicks **Send a plugin** and chooses this file. If the button is not there, your version of Soaig is too old: put the plugin on the machines instead.
+
+Nobody signs this archive, so the portal marks the plugin as not certified, and a gateway only runs it with `uploaded` in `SOAIG_PLUGINS`, for example `bundled,installed,uploaded`. After a change, make the archive again and click **Replace**, even with the same version.
+
+### On the machines
+
 Mount the folder in `/etc/soaig/plugins/<name>` of the gateway and add the name to `SOAIG_PLUGINS`, for example `bundled,installed,hello`: `installed` keeps the plugins of the marketplace. On the control plane, mount it the same way and set `SOAIG_PLUGINS_DIR=/etc/soaig/plugins`.
 
 A plugin runs inside the gateway, with access to all the traffic. Only install code that you have read.

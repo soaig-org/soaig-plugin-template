@@ -2,6 +2,7 @@
 # Checks that the last commit can be proposed to the marketplace, then prints the
 # lines to add to its plugins.yaml.
 set -eu
+tools=$(cd "$(dirname "$0")" && pwd)
 cd "$(git rev-parse --show-toplevel)"
 
 refuse() {
@@ -9,13 +10,8 @@ refuse() {
   exit 1
 }
 
-field() { # KEY
-  sed -n "s/^$1: *//p" plugin/plugin.yaml | tr -d "\"'"
-}
-
-in_handler() { # KEY VALUE
-  grep -Eq "(^|[^a-z_])$1 = \"$2\"" plugin/handler.lua
-}
+# shellcheck source=tools/plugin-fields.sh
+. "$tools/plugin-fields.sh"
 
 name=$(field name)
 version=$(field version)
