@@ -20,7 +20,7 @@ mkdir plugin/lib
 echo 'return {}' > plugin/lib/text.lua
 expect "the archive has the name and the version" hello-0.1.0.tar.gz "$("$root/tools/pack.sh")"
 expect "it holds one folder, with the name of the plugin" \
-  "hello/ hello/handler.lua hello/lib/ hello/lib/text.lua hello/plugin.yaml hello/schema.json" \
+  "hello/ hello/handler.lua hello/lib/ hello/lib/text.lua hello/logo.svg hello/plugin.yaml hello/schema.json" \
   "$(tar -tzf hello-0.1.0.tar.gz | sort | paste -s -d ' ' -)"
 
 sed 's/version: 0.1.0/version: 0.2.0/' plugin/plugin.yaml > changed

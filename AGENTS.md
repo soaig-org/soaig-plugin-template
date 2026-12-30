@@ -8,7 +8,8 @@ A template repository: people copy it to write a plugin for the [Soaig](https://
 | --- | --- |
 | `plugin/handler.lua` | The code, one function per phase |
 | `plugin/schema.json` | JSON Schema of the configuration, with its defaults |
-| `plugin/plugin.yaml` | Name, version, priority, phases and scopes |
+| `plugin/plugin.yaml` | Name, version, description, priority, phases and scopes |
+| `plugin/logo.svg` | The logo, that the portal shows |
 | `soaig.yaml`, `compose.yaml` | A gateway that runs the plugin |
 | `test.sh` | Starts it and checks its answers |
 | `tools/propose.sh` | Checks that a commit can go to the marketplace, and prints its entry. `propose_test.sh` tests it |
