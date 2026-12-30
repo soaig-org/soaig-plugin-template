@@ -18,6 +18,7 @@ version: 1.2.0
 author: Your name
 summary: Adds a greeting to every response.
 YAML
+cp "$root/plugin/logo.svg" plugin/logo.svg
 echo 'local _M = { name = "stamp", version = "1.2.0" }' > plugin/handler.lua
 
 expect() { # TEXT
@@ -39,6 +40,14 @@ expect "not ready: put your name"
 change "Your name" "Someone" plugin/plugin.yaml
 expect "not ready: write the summary"
 change "Adds a greeting to every response" "Stamps each request" plugin/plugin.yaml
+expect "not ready: write the description"
+sed -n '/^description:/,/^#/p' "$root/plugin/plugin.yaml" >> plugin/plugin.yaml
+expect "not ready: write the description"
+change "It is an example, to" "Give the text in its settings, to" plugin/plugin.yaml
+expect "not ready: draw your own plugin/logo.svg"
+rm plugin/logo.svg
+expect "not ready: draw plugin/logo.svg"
+echo '<svg xmlns="http://www.w3.org/2000/svg"/>' > plugin/logo.svg
 change stamp other plugin/handler.lua
 expect "not ready: the name is not the same"
 change other stamp plugin/handler.lua
