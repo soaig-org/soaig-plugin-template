@@ -3,7 +3,7 @@ name: soaig-plugin
 
 services:
   gateway:
-    image: ghcr.io/soaig-org/soaig-gateway:0.11.0
+    image: ghcr.io/soaig-org/soaig-gateway:0.12.0
     environment:
       SOAIG_CONFIG: /etc/soaig/soaig.yaml
       SOAIG_PLUGINS: bundled,hello
