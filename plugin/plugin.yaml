@@ -3,6 +3,12 @@ version: 0.1.0
 # Shown in the admin portal, next to the version. Optional.
 author: Your name
 summary: Adds a greeting to every response.
+# For whom it is, and what to know before using it: 1000 characters at most.
+description: >-
+  Adds a header with the greeting of your choice to every response. It is an example, to
+  start your own plugin from.
+# Where to report a problem, an address that starts with https://. Optional.
+# issues: https://github.com/you/soaig-plugin-hello/issues
 # AI, authentication, authorization, observability, security, traffic or transformation.
 category: traffic
 # Same value as in handler.lua. Plugins run from the highest to the lowest:

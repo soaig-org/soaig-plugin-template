@@ -24,16 +24,18 @@ Docker is the only requirement.
 
 1. Click **Use this template** to create your repository. Keep it public if you want to share the plugin.
 2. Choose a name, for example `geo-block`, and replace `hello` by it in `plugin/`, `compose.yaml` and `soaig.yaml`.
-3. In `plugin/plugin.yaml`, put your own name in `author`, then write the `summary` and choose the `category`.
-4. Write the plugin, then a check in `test.sh` for each of its behaviors.
-5. Rewrite this README for the people who will use the plugin: what it does, its options, and every server that it calls.
-6. Push, and wait until the CI is green.
+3. In `plugin/plugin.yaml`, put your own name in `author`, then write the `summary` and the `description`, and choose the `category`. Give in `issues` the address where people report a problem, if you want one.
+4. Draw `plugin/logo.svg`. It holds everything that it draws, in 16 KiB at most, and reads well on a light and on a dark background.
+5. Write the plugin, then a check in `test.sh` for each of its behaviors.
+6. Rewrite this README for the people who will use the plugin: what it does, its options, and every server that it calls.
+7. Push, and wait until the CI is green.
 
 | File | Role |
 | --- | --- |
 | `plugin/handler.lua` | The code, one function per phase |
 | `plugin/schema.json` | JSON Schema of the configuration. The Admin API checks it and fills in the defaults |
-| `plugin/plugin.yaml` | Name, version, author, priority, phases and scopes |
+| `plugin/plugin.yaml` | Name, version, author, description, priority, phases and scopes |
+| `plugin/logo.svg` | The logo, that the portal shows as an image from Soaig 0.12.0 |
 
 The checks run in CI. To run them before each commit and push too, install [lefthook](https://github.com/evilmartians/lefthook), then `lefthook install`. It uses `gitleaks`, `luacheck` and `shellcheck` when they are on your machine.
 
